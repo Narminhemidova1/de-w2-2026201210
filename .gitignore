@@ -1,0 +1,5 @@
+customers_*.jsonl
+orders_*.csv
+cleaned_orders.csv
+__pycache__/
+.venv/
