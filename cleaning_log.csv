@@ -1,0 +1,4 @@
+﻿addım,əvvəl_sətir,sonra_sətir,təsir_edən_sətir,səbəb
+Customer duplicates,2238,2210,28,Duplicate customer IDs
+Order cleaning,61565,60575,990,"Duplicate, invalid and out-of-range orders"
+Unmatched customers,60575,59777,798,Orders without matching customer
