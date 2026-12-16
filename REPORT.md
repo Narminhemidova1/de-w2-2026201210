@@ -68,3 +68,38 @@ explain() çıxışı göstərir ki, Polars filtrləri join-dan əvvələ çəki
 
 ## 9. Polars explain() çıxışı
 Tam plan main.py işə salındıqda "POLARS OPTIMIZED QUERY PLAN" bölməsində çap olunur.
+
+```text
+POLARS OPTIMIZED QUERY PLAN
+SORT BY [col("city"), col("month")]
+  AGGREGATE[maintain_order: false]
+    [col("amount").sum().alias("revenue")] BY [col("city"), col("month")]
+    FROM
+    simple π 3/3 ["city", "month", "amount"]
+       WITH_COLUMNS:
+       [col("order_date").dt.to_string().alias("month")] 
+        simple π 3/3 ["order_date", "amount", "city"]
+          INNER JOIN:
+          LEFT PLAN ON: [col("customer_id")]
+            simple π 3/3 ["order_date", "amount", ... 1 other column]
+              FILTER (((col("amount") > 0.0) & (col("amount") <= 1000.0)) & (col("order_date") <= 2026-12-31)) & (col("status") == "completed")
+              FROM
+                simple π 4/4 ["order_date", "amount", ... 2 other columns]
+                   WITH_COLUMNS:
+                   [col("status").str.strip_chars([null]).str.to_lowercase(), col("amount").cast(Float64), col("order_date").str.strptime(["raise"])] 
+                    simple π 4/4 ["customer_id", "order_date", ... 2 other columns]
+                      UNIQUE[maintain_order: false, keep_strategy: First] BY Some(["order_id"])
+                        simple π 5/5 ["customer_id", "order_date", ... 3 other columns]
+                          Csv SCAN [orders_2026201210.csv]
+                          PROJECT 5/5 COLUMNS
+                          ESTIMATED ROWS: 64624
+          RIGHT PLAN ON: [col("customer_id")]
+            UNIQUE[maintain_order: false, keep_strategy: First] BY Some(["customer_id"])
+              simple π 2/2 ["city", "customer_id"]
+                 WITH_COLUMNS:
+                 [col("city").str.strip_chars([null]).str.to_uppercase().replace([["BAKU", "GENCE", … "LANKARAN"], ["BAKI", "GƏNCƏ", … "LƏNKƏRAN"]])] 
+                  NDJson SCAN [customers_2026201210.jsonl]
+                  PROJECT 2/4 COLUMNS
+          END INNER JOIN
+
+```
