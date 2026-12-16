@@ -1,10 +1,12 @@
-addım,əvvəl_sətir,sonra_sətir,təsir_edən_sətir,səbəb
-Normalize customer cities,2238,2238,0,City spelling and formatting standardized
+﻿addım,əvvəl_sətir,sonra_sətir,təsir_edən_sətir,səbəb
+Normalize customer cities,2238,2238,2238,City spelling and formatting standardized
 Remove duplicate customer IDs,2238,2210,28,One record per customer ID
-Normalize phone numbers,2210,2210,0,Remove non-digit characters
+Normalize phone numbers,2210,2210,2210,Unified format 994XXXXXXXXX
 Remove duplicate orders,61565,61210,355,One record per order ID
-Normalize order status,61210,61210,0,Convert status values to lowercase
+Normalize order status,61210,61210,15160,Convert status values to lowercase
 Remove missing or invalid amounts,61210,60997,213,Amount must be numeric and non-missing
 Remove non-positive amounts,60997,60703,294,Order amount must be greater than zero
 Remove invalid dates,60703,60703,0,Order date must be valid
 Remove future dates,60703,60575,128,Exclude dates after 2026-12-31
+Remove extreme amounts,60575,60478,97,Amounts above 1000 treated as entry errors (gap between 1000 and 2000)
+Remove unmatched orders,60478,59682,796,No matching customer record exists
